@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>乃木フェス計算ツール（Web版）</title>
+    <link rel="stylesheet" href="/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <h1>乃木坂46リズムフェスティバル<br>ポイント調整用計算ツール（Web版）</h1>
+        <div class="credit">制作者「たつや。」 @fes_calculation</div>
+        <div class="counter" id="counter" aria-live="polite">本日のアクセス: --　／　累計: --</div>
+    </header>
+    <main class="main">
+        <section class="panel panel-form">
+            <h2>条件入力</h2>
+            <form class="form" id="form">
+                <div class="form-row">
+                    <label for="penlight">ペンライト</label>
+                    <select name="penlight" id="penlight">
+                        <option value="有り">有り</option>
+                        <option value="無し">無し</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="trophy">トロフィー</label>
+                    <select name="trophy" id="trophy">
+                        <option value="金">金</option>
+                        <option value="銀">銀</option>
+                        <option value="銅">銅</option>
+                        <option value="緑">緑</option>
+                        <option value="青">青</option>
+                        <option value="無">無</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="target">残りポイント数</label>
+                    <input type="number" name="target" id="target" min="1" max="20000" placeholder="例：5000">
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn-primary">計算</button>
+                </div>
+            </form>
+            <div id="message" class="message" role="status" hidden></div>
+            <noscript>計算にはJavaScriptを有効にしてください。</noscript>
+        </section>
+        <section class="panel panel-result">
+            <h2>結果</h2>
+            <div id="results"><p class="no-result">まだ結果がありません。条件を入力して「計算」を押してください。</p></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
